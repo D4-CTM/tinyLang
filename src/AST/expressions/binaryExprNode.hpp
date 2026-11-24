@@ -11,8 +11,8 @@ public:
   const BinaryOp op;
 
   explicit BinaryExprNode(SourceLocation loc, BinaryOp op,
-                         std::unique_ptr<BaseExprNode> left,
-                         std::unique_ptr<BaseExprNode> right)
-      : BaseExprNode(kind, loc), op(op), left(std::move(left)),
-        right(std::move(right)) {}
+                          std::unique_ptr<BaseExprNode> left,
+                          std::unique_ptr<BaseExprNode> right)
+      : BaseExprNode(kind, loc), left(std::move(left)), right(std::move(right)),
+        op(op) {}
 };

@@ -11,6 +11,6 @@ public:
   const std::string name;
 
   explicit CallExprNode(SourceLocation loc, std::string name,
-                         std::vector<std::unique_ptr<BaseExprNode>> exprs)
-      : BaseExprNode(kind, loc), name(name), exprs(std::move(exprs)) {}
+                        std::vector<std::unique_ptr<BaseExprNode>> exprs)
+      : BaseExprNode(kind, loc), exprs(std::move(exprs)), name(name) {}
 };

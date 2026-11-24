@@ -11,5 +11,5 @@ public:
 
   explicit UnaryExprNode(SourceLocation loc, UnaryOp op,
                          std::unique_ptr<BaseExprNode> expr)
-      : BaseExprNode(kind, loc), op(op), expr(std::move(expr)) {}
+      : BaseExprNode(kind, loc), expr(std::move(expr)), op(op) {}
 };
