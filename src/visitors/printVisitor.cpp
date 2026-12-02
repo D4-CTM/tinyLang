@@ -44,11 +44,9 @@ void AstPrinter::visitBoolLiteral(const BoolLiteralNode &v) {
   pad() << "BoolLiteral (" << v.value << ")\n";
 }
 
-
-
-void AstPrinter::visitStringLiteral(const StringLiteralNode &v){
-    pad() << "StringLiteral (" << v.value << ")\n";
-  }
+void AstPrinter::visitStringLiteral(const StringLiteralNode &v) {
+  pad() << "StringLiteral (" << v.value << ")\n";
+}
 
 void AstPrinter::visitIdentExpr(const IdentExprNode &v) {
   pad() << "IdentExpr (" << v.name << ")\n";
@@ -72,8 +70,8 @@ void AstPrinter::visitUnaryExpr(const UnaryExprNode &v) {
 void AstPrinter::visitCallExpr(const CallExprNode &v) {
   pad() << "CallExpr (" << v.name << ")\n";
   depth += 2;
-  for (auto &it : v.exprs) {
-    visit(*it);
+  for (auto &itm : v.exprs) {
+    visit(*itm);
   }
   depth -= 2;
 }

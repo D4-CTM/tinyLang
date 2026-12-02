@@ -6,9 +6,12 @@
 #include "AST/expressions/intLiteralNode.hpp"
 #include "AST/programNodes.hpp"
 #include "lexer.hpp"
+#include <cmath>
+#include <cstdio>
 #include <format>
 #include <memory>
 #include <stdexcept>
+#include <string>
 
 void Parser::expect(TokenId expected) {
   if (tkn.token != expected) {
@@ -20,12 +23,12 @@ void Parser::expect(TokenId expected) {
   nextToken();
 }
 
-ProgramNodePtr Parser::program() {
+BaseNodePtr Parser::program() {
   auto loc_ = loc();
   ItemsVector items;
-  items.push_back(std::move(assign()));
+  items.push_back(assign());
   while (tkn.token != TokenId::END_OF_FILE) {
-    items.push_back(std::move(assign()));
+    items.push_back(assign());
   }
 
   return std::make_unique<ProgramNode>(loc_, std::move(items));
