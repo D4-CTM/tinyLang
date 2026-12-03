@@ -1,15 +1,15 @@
 #pragma once
 
 #include "../AST/baseNode.hpp"
-#include "../AST/programNodes.hpp"
-#include "../AST/expressions/intLiteralNode.hpp"
-#include "../AST/expressions/boolLiteralNode.hpp"
-#include "../AST/expressions/floatLiteralNode.hpp"
-#include "../AST/expressions/stringLiteralNode.hpp"
+#include "../AST/expressions/binaryExpr.hpp"
+#include "../AST/expressions/boolLiteral.hpp"
 #include "../AST/expressions/callExpr.hpp"
-#include "../AST/expressions/identExprNode.hpp"
-#include "../AST/expressions/unaryExprNode.hpp"
-#include "../AST/expressions/binaryExprNode.hpp"
+#include "../AST/expressions/floatLiteral.hpp"
+#include "../AST/expressions/identExpr.hpp"
+#include "../AST/expressions/intLiteral.hpp"
+#include "../AST/expressions/stringLiteral.hpp"
+#include "../AST/expressions/unaryExpr.hpp"
+#include "../AST/programNodes.hpp"
 #include <stdexcept>
 
 template <class R> class Visitor {

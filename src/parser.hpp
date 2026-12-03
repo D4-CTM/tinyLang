@@ -1,6 +1,6 @@
 #pragma once
 #include "AST/baseNode.hpp"
-#include "AST/expressions/baseExprNode.hpp"
+#include "AST/expressions/baseExpr.hpp"
 #include "lexer.hpp"
 #include <memory>
 

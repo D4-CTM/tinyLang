@@ -1,9 +1,9 @@
 #include "parser.hpp"
 #include "AST/baseNode.hpp"
-#include "AST/expressions/binaryExprNode.hpp"
-#include "AST/expressions/floatLiteralNode.hpp"
-#include "AST/expressions/identExprNode.hpp"
-#include "AST/expressions/intLiteralNode.hpp"
+#include "AST/expressions/binaryExpr.hpp"
+#include "AST/expressions/floatLiteral.hpp"
+#include "AST/expressions/identExpr.hpp"
+#include "AST/expressions/intLiteral.hpp"
 #include "AST/programNodes.hpp"
 #include "lexer.hpp"
 #include <cmath>
