@@ -39,4 +39,8 @@ public:
   void visitUnaryExpr(const UnaryExpr &v) override;
 
   void visitCallExpr(const CallExpr &v) override;
+
+  void visitAssignStmt(const AssignStmt &) override;
+
+  void visitVarDeclStmt(const VarDeclStmt &) override;
 };

@@ -10,6 +10,8 @@
 #include "../AST/expressions/stringLiteral.hpp"
 #include "../AST/expressions/unaryExpr.hpp"
 #include "../AST/programNodes.hpp"
+#include "../AST/statements/assignStmt.hpp"
+#include "../AST/statements/varDeclStmt.hpp"
 #include <stdexcept>
 
 template <class R> class Visitor {
@@ -34,6 +36,10 @@ public:
       return visitUnaryExpr(n.as<UnaryExpr>());
     case NodeKind::CallExpr:
       return visitCallExpr(n.as<CallExpr>());
+    case NodeKind::Assign:
+      return visitAssignStmt(n.as<AssignStmt>());
+    case NodeKind::VarDecl:
+      return visitVarDeclStmt(n.as<VarDeclStmt>());
     case NodeKind::Program:
       return visitProgram(n.as<ProgramNode>());
     default:
@@ -49,5 +55,9 @@ public:
   virtual R visitBinaryExpr(const BinaryExpr &) = 0;
   virtual R visitUnaryExpr(const UnaryExpr &) = 0;
   virtual R visitCallExpr(const CallExpr &) = 0;
+
+  virtual R visitAssignStmt(const AssignStmt &) = 0;
+  virtual R visitVarDeclStmt(const VarDeclStmt &) = 0;
+
   virtual R visitProgram(const ProgramNode &) = 0;
 };

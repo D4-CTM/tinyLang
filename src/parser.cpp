@@ -5,6 +5,7 @@
 #include "AST/expressions/identExpr.hpp"
 #include "AST/expressions/intLiteral.hpp"
 #include "AST/programNodes.hpp"
+#include "AST/statements/assignStmt.hpp"
 #include "lexer.hpp"
 #include <cmath>
 #include <cstdio>
@@ -23,7 +24,7 @@ void Parser::expect(TokenId expected) {
   nextToken();
 }
 
-INodePtr Parser::program() {
+NodePtr Parser::program() {
   auto loc_ = loc();
   ItemsVector items;
   items.push_back(assign());
@@ -34,12 +35,19 @@ INodePtr Parser::program() {
   return std::make_unique<ProgramNode>(loc_, std::move(items));
 }
 
-INodePtr Parser::assign() {
-  expect(TokenId::IDENTIFIER);
+StmtPtr Parser::assign() {
+  SourceLocation loc_ = loc();
+  if (tkn.token != TokenId::IDENTIFIER) {
+      expect(TokenId::IDENTIFIER);
+  }
+
+  std::string name = tkn.data;
+  nextToken();
   expect(TokenId::EQUAL);
   auto ex = expr();
   expect(TokenId::SEMICOLON);
-  return ex;
+
+  return std::make_unique<AssignStmt>(loc_, name, std::move(ex));
 }
 
 ExprPtr Parser::expr() {
@@ -49,8 +57,8 @@ ExprPtr Parser::expr() {
     BinaryOp op = BinaryOp::OpAdd;
     nextToken();
     auto rhs = term();
-    lhs = std::make_unique<BinaryExpr>(loc_, op, std::move(lhs),
-                                           std::move(rhs));
+    lhs =
+        std::make_unique<BinaryExpr>(loc_, op, std::move(lhs), std::move(rhs));
   }
 
   return lhs;
@@ -63,8 +71,8 @@ ExprPtr Parser::term() {
     BinaryOp op = BinaryOp::OpMul;
     nextToken();
     auto rhs = fact();
-    lhs = std::make_unique<BinaryExpr>(loc_, op, std::move(lhs),
-                                           std::move(rhs));
+    lhs =
+        std::make_unique<BinaryExpr>(loc_, op, std::move(lhs), std::move(rhs));
   }
 
   return lhs;

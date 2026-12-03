@@ -1,4 +1,5 @@
 #include "printVisitor.hpp"
+#include <variant>
 
 const char *identifyBinaryOp(BinaryOp op) {
   switch (op) {
@@ -72,6 +73,24 @@ void AstPrinter::visitCallExpr(const CallExpr &v) {
   depth += 2;
   for (auto &itm : v.exprs) {
     visit(*itm);
+  }
+  depth -= 2;
+}
+
+void AstPrinter::visitAssignStmt(const AssignStmt &v) {
+  pad() << "Assigning (" << v.name << ")\n";
+  depth += 2;
+  visit(*v.value);
+  depth -= 2;
+}
+
+void AstPrinter::visitVarDeclStmt(const VarDeclStmt &v) {
+  pad() << "Variable Declaration\n";
+  depth += 2;
+  pad() << "Type: " << identifyDataType(v.type) << '\n';
+  pad() << "Name: " << v.name << '\n';
+  if (v.init.has_value()) {
+      visit(*v.init.value());
   }
   depth -= 2;
 }

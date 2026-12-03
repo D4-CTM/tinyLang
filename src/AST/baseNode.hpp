@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <ostream>
 
 enum class NodeKind {
   IntLiteral,
@@ -47,6 +48,8 @@ enum class DataType {
   Void,
   Error,
 };
+
+const char* identifyDataType(DataType dt);
 
 enum class UnaryOp {
   OpNot,
