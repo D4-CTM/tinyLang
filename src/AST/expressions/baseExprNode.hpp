@@ -2,7 +2,7 @@
 
 #include "../baseNode.hpp"
 
-class BaseExprNode : public BaseNode {
+class IExpr : public INode {
 protected:
-  BaseExprNode(NodeKind kind, SourceLocation loc) : BaseNode(kind, loc) {}
+  IExpr(NodeKind kind, SourceLocation loc) : INode(kind, loc) {}
 };

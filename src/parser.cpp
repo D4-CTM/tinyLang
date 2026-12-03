@@ -23,7 +23,7 @@ void Parser::expect(TokenId expected) {
   nextToken();
 }
 
-BaseNodePtr Parser::program() {
+INodePtr Parser::program() {
   auto loc_ = loc();
   ItemsVector items;
   items.push_back(assign());
@@ -34,7 +34,7 @@ BaseNodePtr Parser::program() {
   return std::make_unique<ProgramNode>(loc_, std::move(items));
 }
 
-BaseNodePtr Parser::assign() {
+INodePtr Parser::assign() {
   expect(TokenId::IDENTIFIER);
   expect(TokenId::EQUAL);
   auto ex = expr();

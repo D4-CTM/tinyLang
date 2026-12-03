@@ -16,7 +16,7 @@ template <class R> class Visitor {
 public:
   virtual ~Visitor() = default;
 
-  R visit(const BaseNode &n) {
+  R visit(const INode &n) {
     switch (n.kind()) {
     case NodeKind::IntLiteral:
       return visitIntLiteral(n.as<IntLiteralNode>());

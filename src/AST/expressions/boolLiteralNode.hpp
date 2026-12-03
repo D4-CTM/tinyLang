@@ -2,11 +2,11 @@
 
 #include "baseExprNode.hpp"
 
-class BoolLiteralNode final : public BaseExprNode {
+class BoolLiteralNode final : public IExpr {
 public:
   static constexpr NodeKind kind = NodeKind::BoolLiteral;
   const bool value;
 
   explicit BoolLiteralNode(SourceLocation loc, bool value)
-      : BaseExprNode(kind, loc), value(value) {}
+      : IExpr(kind, loc), value(value) {}
 };

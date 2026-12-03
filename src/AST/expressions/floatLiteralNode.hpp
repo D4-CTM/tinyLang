@@ -2,11 +2,11 @@
 
 #include "baseExprNode.hpp"
 
-class FloatLiteralNode final : public BaseExprNode {
+class FloatLiteralNode final : public IExpr {
 public:
   static constexpr NodeKind kind = NodeKind::FloatLiteral;
   const float value;
 
   explicit FloatLiteralNode(SourceLocation loc, float value)
-      : BaseExprNode(kind, loc), value(value) {}
+      : IExpr(kind, loc), value(value) {}
 };

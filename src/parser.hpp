@@ -4,15 +4,15 @@
 #include "lexer.hpp"
 #include <memory>
 
-using BaseNodePtr = std::unique_ptr<BaseNode>;
-using ExprNodePtr = std::unique_ptr<BaseExprNode>;
+using INodePtr = std::unique_ptr<INode>;
+using ExprNodePtr = std::unique_ptr<IExpr>;
 
 class Parser {
 public:
   Parser(Lexer &lexer) : lexer(lexer), tkn(lexer.nextToken()) {}
 
   [[nodiscard]]
-  inline BaseNodePtr parse() {
+  inline INodePtr parse() {
     auto p = program();
     expect(TokenId::END_OF_FILE);
     return p;
@@ -22,10 +22,10 @@ private:
   inline void nextToken() { tkn = lexer.nextToken(); }
 
   [[nodiscard]]
-  BaseNodePtr program();
+  INodePtr program();
 
   [[nodiscard]]
-  BaseNodePtr assign();
+  INodePtr assign();
 
   [[nodiscard]]
   ExprNodePtr expr();
