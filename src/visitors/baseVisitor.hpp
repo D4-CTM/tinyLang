@@ -27,13 +27,13 @@ public:
     case NodeKind::StringLiteral:
       return visitStringLiteral(n.as<StringLiteralNode>());
     case NodeKind::IdentExpr:
-      return visitIdentExpr(n.as<IdentExprNode>());
+      return visitIdentExpr(n.as<IdentExpr>());
     case NodeKind::BinaryExpr:
-      return visitBinaryExpr(n.as<BinaryExprNode>());
+      return visitBinaryExpr(n.as<BinaryExpr>());
     case NodeKind::UnaryExpr:
-      return visitUnaryExpr(n.as<UnaryExprNode>());
+      return visitUnaryExpr(n.as<UnaryExpr>());
     case NodeKind::CallExpr:
-      return visitCallExpr(n.as<CallExprNode>());
+      return visitCallExpr(n.as<CallExpr>());
     case NodeKind::Program:
       return visitProgram(n.as<ProgramNode>());
     default:
@@ -45,9 +45,9 @@ public:
   virtual R visitFloatLiteral(const FloatLiteralNode &) = 0;
   virtual R visitBoolLiteral(const BoolLiteralNode &) = 0;
   virtual R visitStringLiteral(const StringLiteralNode &) = 0;
-  virtual R visitIdentExpr(const IdentExprNode &) = 0;
-  virtual R visitBinaryExpr(const BinaryExprNode &) = 0;
-  virtual R visitUnaryExpr(const UnaryExprNode &) = 0;
-  virtual R visitCallExpr(const CallExprNode &) = 0;
+  virtual R visitIdentExpr(const IdentExpr &) = 0;
+  virtual R visitBinaryExpr(const BinaryExpr &) = 0;
+  virtual R visitUnaryExpr(const UnaryExpr &) = 0;
+  virtual R visitCallExpr(const CallExpr &) = 0;
   virtual R visitProgram(const ProgramNode &) = 0;
 };

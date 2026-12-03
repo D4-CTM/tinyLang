@@ -3,11 +3,11 @@
 #include "baseExpr.hpp"
 #include <string>
 
-class IdentExprNode final : public IExpr {
+class IdentExpr final : public IExpr {
 public:
   static constexpr NodeKind kind = NodeKind::IdentExpr;
   const std::string name;
 
-  explicit IdentExprNode(SourceLocation loc, std::string name)
+  explicit IdentExpr(SourceLocation loc, std::string name)
       : IExpr(kind, loc), name(name) {}
 };

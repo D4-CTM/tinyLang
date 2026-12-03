@@ -42,39 +42,39 @@ INodePtr Parser::assign() {
   return ex;
 }
 
-ExprNodePtr Parser::expr() {
+ExprPtr Parser::expr() {
   SourceLocation loc_ = loc();
   auto lhs = term();
   while (tkn.token == TokenId::PLUS) {
     BinaryOp op = BinaryOp::OpAdd;
     nextToken();
     auto rhs = term();
-    lhs = std::make_unique<BinaryExprNode>(loc_, op, std::move(lhs),
+    lhs = std::make_unique<BinaryExpr>(loc_, op, std::move(lhs),
                                            std::move(rhs));
   }
 
   return lhs;
 }
 
-ExprNodePtr Parser::term() {
+ExprPtr Parser::term() {
   SourceLocation loc_ = loc();
   auto lhs = fact();
   while (tkn.token == TokenId::STAR) {
     BinaryOp op = BinaryOp::OpMul;
     nextToken();
     auto rhs = fact();
-    lhs = std::make_unique<BinaryExprNode>(loc_, op, std::move(lhs),
+    lhs = std::make_unique<BinaryExpr>(loc_, op, std::move(lhs),
                                            std::move(rhs));
   }
 
   return lhs;
 }
 
-ExprNodePtr Parser::fact() {
+ExprPtr Parser::fact() {
   SourceLocation loc_ = loc();
   switch (tkn.token) {
   case TokenId::IDENTIFIER: {
-    auto ident = std::make_unique<IdentExprNode>(loc_, tkn.data);
+    auto ident = std::make_unique<IdentExpr>(loc_, tkn.data);
     nextToken();
     return ident;
   }

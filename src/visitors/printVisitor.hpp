@@ -32,11 +32,11 @@ public:
 
   void visitStringLiteral(const StringLiteralNode &v) override;
 
-  void visitIdentExpr(const IdentExprNode &v) override;
+  void visitIdentExpr(const IdentExpr &v) override;
 
-  void visitBinaryExpr(const BinaryExprNode &v) override;
+  void visitBinaryExpr(const BinaryExpr &v) override;
 
-  void visitUnaryExpr(const UnaryExprNode &v) override;
+  void visitUnaryExpr(const UnaryExpr &v) override;
 
-  void visitCallExpr(const CallExprNode &v) override;
+  void visitCallExpr(const CallExpr &v) override;
 };

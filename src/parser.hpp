@@ -5,7 +5,7 @@
 #include <memory>
 
 using INodePtr = std::unique_ptr<INode>;
-using ExprNodePtr = std::unique_ptr<IExpr>;
+using ExprPtr = std::unique_ptr<IExpr>;
 
 class Parser {
 public:
@@ -28,13 +28,13 @@ private:
   INodePtr assign();
 
   [[nodiscard]]
-  ExprNodePtr expr();
+  ExprPtr expr();
 
   [[nodiscard]]
-  ExprNodePtr term();
+  ExprPtr term();
 
   [[nodiscard]]
-  ExprNodePtr fact();
+  ExprPtr fact();
 
   void expect(TokenId expected);
 
